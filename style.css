@@ -1,0 +1,227 @@
+/* Descarga las tipografías usadas en títulos y textos de la trivia. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Yuji+Syuku&display=swap');
+
+/* Incluye bordes y rellenos en el tamaño total calculado de cada elemento. */
+* {
+    box-sizing: border-box;
+}
+
+/* Centra la página, define la tipografía y anima el cambio de fondo. */
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    font-family: "Noto Sans JP", "Yuji Syuku", "Trebuchet MS", sans-serif;
+    color: #1c1c1c;
+    transition: background 0.5s ease;
+}
+
+/* Decoración japonesa fija que aparece al pie del costado de la página. */
+body::before {
+    content: "アニメ クイズ";
+    position: fixed;
+    left: 22px;
+    bottom: 18px;
+    color: rgba(255, 255, 255, 0.75);
+    font-family: "Yuji Syuku", "Noto Sans JP", serif;
+    font-size: clamp(22px, 4vw, 50px);
+    writing-mode: vertical-rl;
+    letter-spacing: 8px;
+}
+
+/* Fondos temáticos: JavaScript cambia la clase del body según la pregunta. */
+.tema-pokemon { background: linear-gradient(135deg, #fff16a, #ff5f5f); }
+.tema-naruto { background: linear-gradient(135deg, #ffb347, #ff7b00); }
+.tema-dragonball { background: linear-gradient(135deg, #ffd54f, #4fc3f7); }
+.tema-onepiece { background: linear-gradient(135deg, #64d8ff, #1c7ed6); }
+.tema-demonslayer { background: linear-gradient(135deg, #1d1d27, #7ed6b3); }
+.tema-fullmetal { background: linear-gradient(135deg, #bfc1c3, #8e3a29); }
+.tema-deathnote { background: linear-gradient(135deg, #111111, #a61b29); }
+.tema-titan { background: linear-gradient(135deg, #8aa399, #435d57); }
+.tema-mha { background: linear-gradient(135deg, #71b7e6, #f3c623); }
+.tema-hunter { background: linear-gradient(135deg, #78c850, #8066d4); }
+.tema-sports { background: linear-gradient(135deg, #55aaff, #ffffff); }
+.tema-sailor { background: linear-gradient(135deg, #f7a8d8, #8c82e8); }
+.tema-yugioh { background: linear-gradient(135deg, #8b5cf6, #d7b45a); }
+.tema-jujutsu { background: linear-gradient(135deg, #272334, #7d3c98); }
+.tema-tokyoghoul { background: linear-gradient(135deg, #222222, #a83232); }
+.tema-sololeveling { background: linear-gradient(135deg, #111827, #536dfe); }
+.tema-onepunch { background: linear-gradient(135deg, #ef3e36, #ffd43b); }
+.tema-bleach { background: linear-gradient(135deg, #202020, #ef8e38); }
+
+/* Colores temporales para mostrar visualmente si la respuesta fue acertada. */
+body.estado-incorrecto { background: linear-gradient(135deg, #7f1d1d, #ef4444); }
+body.estado-correcto { background: linear-gradient(135deg, #14532d, #4ade80); }
+
+/* Mantiene visibles los puntajes en la esquina superior derecha. */
+.contador {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    max-width: min(620px, calc(100% - 36px));
+    z-index: 10;
+}
+
+/* Da forma de etiqueta a cada puntaje. */
+.contador span {
+    padding: 10px 14px;
+    border: 2px solid #222;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 4px 4px 0 #222;
+}
+
+/* Colorea los números según sean aciertos o errores. */
+.correctas strong { color: #138a36; }
+.incorrectas strong { color: #c62828; }
+.puntos strong { color: #6b3fc6; }
+
+/* Hace parpadear el reloj en rojo cuando quedan cinco segundos o menos. */
+.contador .poco-tiempo {
+    color: #c62828;
+    animation: alerta-tiempo 0.7s infinite alternate;
+}
+
+@keyframes alerta-tiempo {
+    to { transform: scale(1.08); }
+}
+
+/* Estilo compartido por la trivia y la pantalla de resultados. */
+main,
+.pantalla-final,
+.pantalla-configuracion {
+    width: min(620px, 90%);
+    padding: 35px;
+    text-align: center;
+    border: 3px solid #222;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 10px 10px 0 rgba(34, 34, 34, 0.35);
+}
+
+/* Da una apariencia destacada al título principal. */
+h1 {
+    font-family: "Yuji Syuku", "Noto Sans JP", serif;
+    letter-spacing: 2px;
+}
+
+/* Alinea los campos para registrar los nombres de los participantes. */
+.lista-jugadores {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.lista-jugadores input { width: 100%; }
+
+/* Permite desplazar el Top en pantallas estrechas sin deformar las columnas. */
+.tabla-scroll {
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+/* Ordena y da estilo al Top de puntuaciones. */
+#tabla-clasificacion {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+}
+
+#tabla-clasificacion th,
+#tabla-clasificacion td {
+    padding: 9px;
+    border: 1px solid #777;
+}
+
+#tabla-clasificacion th {
+    background: #222;
+    color: #fff;
+}
+
+#tabla-clasificacion tbody tr:nth-child(even) { background-color: #f0f0f0; }
+/* Resalta al jugador que terminó en primer lugar. */
+#tabla-clasificacion tbody tr.primer-lugar {
+    background-color: #fff1a8;
+    font-weight: 700;
+}
+
+/* Alinea el campo y el botón para responder. */
+.respuesta-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Acomoda los poderes en una fila separada debajo de la respuesta. */
+.poderes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+/* Distingue los poderes y muestra cuáles ya fueron usados. */
+.boton-poder {
+    padding: 9px 12px;
+    background: #6841b8;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+}
+
+/* Reserva espacio para la pista y el mensaje de resultado. */
+#pista { min-height: 24px; }
+
+/* Estilo del campo donde se escribe la respuesta. */
+input {
+    width: 65%;
+    padding: 12px;
+    border: 2px solid #777;
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+/* Estilo común de los botones y efecto al pasar el cursor. */
+button {
+    padding: 12px 18px;
+    border: 2px solid #222;
+    border-radius: 6px;
+    background: #222;
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:hover { transform: translateY(-2px); }
+/* Reserva espacio para que el mensaje de resultado no mueva la tarjeta. */
+#resultado { min-height: 36px; }
+#icono-resultado {
+    display: block;
+    font-size: 2rem;
+    line-height: 1;
+}
+.icono-incorrecto { color: #d11a2a; }
+.icono-correcto { color: #138a36; }
+/* Respeta el atributo hidden para ocultar pantallas y elementos. */
+[hidden] { display: none !important; }
+
+/* Ajustes para pantallas pequeñas: reorganiza controles y compacta elementos. */
+@media (max-width: 600px) {
+    .contador { top: 8px; right: 8px; left: 8px; justify-content: center; }
+    .respuesta-box { flex-direction: column; }
+    input { width: 100%; }
+    .lista-jugadores { grid-template-columns: 1fr; gap: 5px; }
+    body::before { display: none; }
+}

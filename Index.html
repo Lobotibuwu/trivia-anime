@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Configuración básica de idioma, caracteres, adaptación a móviles y estilos. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime trivia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="tema-sololeveling">
+
+<!-- Marcadores que muestran cuántas respuestas fueron correctas e incorrectas. -->
+<div class="contador" hidden>
+    <span class="correctas">正解 Correctas: <strong id="correctas">0</strong></span>
+    <span class="incorrectas">不正解 Incorrectas: <strong id="incorrectas">0</strong></span>
+    <!-- El reloj y los puntos se actualizan durante cada pregunta. -->
+    <span id="reloj">Tiempo: <strong id="tiempo">20</strong> s</span>
+    <span class="puntos">Puntos: <strong id="puntos">0</strong></span>
+</div>
+
+<!-- Antes de jugar, permite registrar de una a cuatro personas. -->
+<section id="configuracion" class="pantalla-configuracion">
+    <h1>Anime trivia</h1>
+    <p>Juega con 1 a 4 personas. Si juegas solo, competirás contra 10 bots. En grupo, pasen el dispositivo por turnos.</p>
+    <div class="lista-jugadores">
+        <label for="nombre-jugador-1">Jugador 1</label>
+        <input id="nombre-jugador-1" type="text" maxlength="20" placeholder="Escribe tu nombre">
+        <label for="nombre-jugador-2">Jugador 2</label>
+        <input id="nombre-jugador-2" type="text" maxlength="20" placeholder="Escribe tu nombre">
+        <label for="nombre-jugador-3">Jugador 3 (opcional)</label>
+        <input id="nombre-jugador-3" type="text" maxlength="20" placeholder="Escribe tu nombre">
+        <label for="nombre-jugador-4">Jugador 4 (opcional)</label>
+        <input id="nombre-jugador-4" type="text" maxlength="20" placeholder="Escribe tu nombre">
+    </div>
+    <!-- Avisa si falta un nombre y comienza la partida con personas y bots. -->
+    <p id="aviso-jugadores" aria-live="polite"></p>
+    <button onclick="comenzarMultijugador()">Comenzar partida</button>
+</section>
+
+<!-- Área principal donde se presenta la pregunta y se responde. -->
+<main id="trivia" hidden>
+    <h1>アニメ Anime trivia</h1>
+    <h2 id="numero-pregunta">Pregunta 1 de 10</h2>
+    <h3 id="pregunta">¿Cómo se llama el protagonista de Solo Leveling?</h3>
+
+    <div class="respuesta-box">
+        <!-- Campo de respuesta y botón que llama a la función de verificación. -->
+        <input type="text" id="respuesta" placeholder="Escribe tu respuesta aquí">
+        <button id="boton-verificar" onclick="verificar_respuesta()">Verificar respuesta</button>
+    </div>
+    <!-- Cada participante puede usar estos poderes una vez durante la partida. -->
+    <div class="poderes" aria-label="Poderes de la partida">
+        <button id="poder-pista" class="boton-poder" onclick="usarPista()">Pista</button>
+        <button id="poder-tiempo" class="boton-poder" onclick="usarTiempoExtra()">+10 segundos</button>
+        <button id="poder-saltar" class="boton-poder" onclick="saltarPregunta()">Saltar pregunta</button>
+        <!-- Duplica el próximo puntaje correcto y permite robar puntos al líder. -->
+        <button id="poder-doble" class="boton-poder" onclick="activarDoblePuntos()">Doble puntos</button>
+        <button id="poder-robo" class="boton-poder" onclick="robarPuntos()">Robar 100 puntos</button>
+    </div>
+    <!-- Muestra la pista cuando se activa ese poder. -->
+    <p id="pista" aria-live="polite"></p>
+    <!-- Muestra una marca visual y el mensaje de acierto o error. -->
+    <h2 id="resultado" aria-live="polite">
+        <span id="icono-resultado" aria-hidden="true"></span>
+        <span id="texto-resultado"></span>
+    </h2>
+    <!-- Tras un error, permite leer la solución antes de continuar manualmente. -->
+    <button id="boton-continuar" onclick="avanzarTurno()" hidden>Continuar</button>
+</main>
+
+<!-- Pantalla que reemplaza la trivia al terminar y permite volver a jugar. -->
+<section id="pantalla-final" class="pantalla-final" hidden>
+    <h1>トリビア terminada</h1>
+    <!-- El JavaScript anuncia quién quedó primero. -->
+    <p id="resultado-final"></p>
+    <!-- El JavaScript ordena aquí a los participantes por puntos, como un Top. -->
+    <h2>🏆 Top de jugadores</h2>
+    <div class="tabla-scroll">
+        <table id="tabla-clasificacion">
+            <thead>
+                <tr>
+                    <th scope="col">Posición</th>
+                    <th scope="col">Jugador</th>
+                    <th scope="col">Puntos</th>
+                    <th scope="col">Aciertos</th>
+                    <th scope="col">Porcentaje</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <!-- El botón oculta el resumen y comienza una partida nueva. -->
+    <button onclick="reiniciarTrivia()">Jugar otra vez</button>
+</section>
+
+<!-- Carga la lógica del juego después de crear los elementos de la página. -->
+<script src="scripts.js"></script>
+</body>
+</html>
